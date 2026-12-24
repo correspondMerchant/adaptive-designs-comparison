@@ -191,7 +191,7 @@ The scripts below run published designs in the setting of their own papers (Tabl
 | Randomization among listed doses | `designs/base/accept_rarlisted.R` |
 | Jimenez and Tighiouart | `two_drugs/v4/check_ewoc2_paper_v4.R` |
 | Willard et al. | `designs/base/accept_cei.R`, and with 2000 prior draws `designs/base/accept_cei.R 300 2000` |
-| Fixed design against DoseFinding | `engine/drugs/accept_v2.R` |
+| Fixed design against DoseFinding | `checks/fixed_design_dosefinding.R` |
 
 ## What is not here
 
