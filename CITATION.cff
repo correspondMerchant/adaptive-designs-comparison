@@ -7,8 +7,6 @@ repository-code: "https://github.com/correspondMerchant/adaptive-designs-compari
 authors:
   - family-names: Bing
     given-names: Ante
-date-released: 2026-12-24
-version: 1.0.0
 keywords:
   - adaptive clinical trials
   - dose finding

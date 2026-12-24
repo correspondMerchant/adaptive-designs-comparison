@@ -150,6 +150,8 @@ Every step skips trials that are already saved, so the same command continues a 
 
 The whole study therefore takes about 560 core-hours. These numbers leave out the summary scripts and some small additional runs.
 
+The scripts in `full_run/` were tested with the saved trials of the study: from these trials alone they rebuild every file in `results/` with identical values. The simulation of all trials was not repeated with this repository. Samples of trials were, as the next section describes.
+
 ## Random numbers and exact reproduction
 
 Each trial has its own seed, so a trial gives the same result alone or in a long run and with any number of cores. All seeds are fixed offsets from the base 20261206.
