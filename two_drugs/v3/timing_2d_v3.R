@@ -10,6 +10,7 @@ n <- as.integer(arg("n", 20)); cores <- as.integer(arg("cores", 6))
 tasks <- list()
 for (rn in RULES2D3) for (N in c(100L, 200L)) {
   ls <- unique(c(SPEC2D[[rn]]$v23$learn, switch(rn, ewoc2 = c(1L, 6L), cei = c(3L, 4L), stagewise = 1L, integer(0))))
+  ls <- ls[ls <= length(SPEC2D[[rn]]$learn)]
   for (l in ls) tasks[[length(tasks) + 1]] <- list(rn = rn, N = N, learn = l)
 }
 one <- function(tk) {

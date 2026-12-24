@@ -32,6 +32,7 @@ step $R $A/tune_v4.R mode=v4 cores=$CORES
 step $R $A/make_jobs4.R phase=rep2 items=O5,O7,O8
 step $R $A/run_jobs4.R jobs=$A/out/jobs_rep2_O5O7O8.csv cores=$CORES
 for it in O4 O6 O5 O7 O8; do step $R $A/summarize_v4.R item=$it cores=$CORES; done
+step $R $A/rescore_o12_v4.R cores=$CORES
 
 # ---- 4. further repeated tunings
 A=one_drug/v5

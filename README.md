@@ -189,7 +189,7 @@ The scripts below run published designs in the setting of their own papers (Tabl
 | Correlated Beta | `designs/base/accept_cobe.R` (first run `checks/extract_reference_data.py`) |
 | Stochastic approximation | `designs/base/accept_bsa.R` |
 | Randomization among listed doses | `designs/base/accept_rarlisted.R` |
-| Jimenez and Tighiouart | `two_drugs/v4/check_ewoc2_paper_v4.R` |
+| Jimenez and Tighiouart | `two_drugs/v4/check_ewoc2_paper_v4.R 1000 3 1 0` |
 | Willard et al. | `designs/base/accept_cei.R`, and with 2000 prior draws `designs/base/accept_cei.R 300 2000` |
 | Fixed design against DoseFinding | `checks/fixed_design_dosefinding.R` |
 
