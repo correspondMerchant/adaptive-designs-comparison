@@ -1,0 +1,7 @@
+tag,cell_id,fixed_eligible,fixed_design,eligible_adaptive,best,step1,needs_tunings,better,final,needed_but_fewer_than_6_tunings
+,T100_010,factorial; factorial5,factorial,ewoc2; cei,cei,ewoc2; cei,none,none,factorial,none
+,T200_010,factorial,factorial,ewoc2; cei,ewoc2,ewoc2,ewoc2,ewoc2,ewoc2,none
+,T100_005,factorial; factorial5,factorial5,stagewise; ewoc2; cei,stagewise,stagewise; ewoc2,stagewise; ewoc2,ewoc2,ewoc2,none
+,T200_005,factorial; factorial5,factorial5,ewoc2; cei,factorial5,factorial5,none,none,factorial5,none
+,T100_020,factorial; factorial5,factorial5,ewoc2; cei,cei,ewoc2; cei,none,none,factorial5,none
+,T200_020,factorial; factorial5,factorial,cei,cei,cei,cei,cei,cei,none

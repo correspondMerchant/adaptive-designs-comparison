@@ -1,0 +1,33 @@
+# results of runs (the final result files are in results/)
+out/
+output/
+out_*/
+logs/
+centers/*/cells/
+centers/*/c4/
+centers/*/reps/
+centers/*/*.csv
+analysis/supplement/alt/
+analysis/supplement/mis/
+analysis/supplement/mistune/
+*.rds
+*.log
+
+# compiled code
+*.o
+*.so
+*.dll
+
+# reference data that checks/extract_reference_data.py writes, and downloaded code
+designs/base/continual_published_n30.csv
+designs/base/cobe_ref/
+designs/base/accept_*_results.csv
+external/
+
+# R and editors
+.Rhistory
+.RData
+.Rproj.user
+Rplots.pdf
+__pycache__/
+.DS_Store

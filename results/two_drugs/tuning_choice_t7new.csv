@@ -1,0 +1,4 @@
+N,lim,rule,learn,setting,variant,variant_name,c,c_at,maxF,F_C0,F_C0s,correct_TR,correct_TR_mcse,sel_TR,low_TR,high_TR,unsafe_TR,unsafe_null,net_rescored,net_engine,errors,n_TR,meets_F,meets_U,status,n_settings,n_meet,kind,cell_id
+200,0.1,ewoc2v4,5,n1_0.75,3,prob_cheapest,0.771385651926629,bisection,0.1,0.06,0.1,0.503,0.0158190151792468,0.803,0.141,0.159,0.04589375,0.01876875,0,0,0,1000,TRUE,TRUE,limits met,42,42,tuned,T200_010
+200,0.05,ewoc2v4,4,floor,3,prob_cheapest,0.756460275832612,bisection,0.05,0.047,0.05,0.458,0.0157633906404836,0.729,0.148,0.123,0.017725,0,0,0,0,1000,TRUE,TRUE,limits met,42,42,tuned,T200_005
+200,0.2,ewoc2v4,1,paper,2,mean_cheapest,0.028877794630109,bisection,0.201,0.128,0.201,0.538,0.015773547629015,0.881,0.211,0.132,0.0496625,0.018878125,0,0,0,1000,TRUE,TRUE,limits met,42,42,tuned,T200_020

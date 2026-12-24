@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite this repository. The paper that it belongs to is a manuscript in preparation."
+title: "Simulation code and results for: Recent adaptive designs that change the dose or the intervention during the trial: what they do and how they compare"
+type: software
+license: MIT
+repository-code: "https://github.com/correspondMerchant/adaptive-designs-comparison"
+authors:
+  - family-names: Bing
+    given-names: Ante
+date-released: 2026-12-24
+version: 1.0.0
+keywords:
+  - adaptive clinical trials
+  - dose finding
+  - simulation study

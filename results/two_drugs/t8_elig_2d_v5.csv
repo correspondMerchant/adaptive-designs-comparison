@@ -1,0 +1,7 @@
+design,rule,learn,setting,variant,c,scenario,false_2000,mcse_2000.x,false_6000_new,mcse_6000_new,false_8000,mcse_8000.x,n,new_seed_from,new_seed_to,errors,net_fired,largest_2000,where_2000,mcse_2000.y,largest_8000,where_8000,mcse_8000.y,bound,eligible_2000,eligible_8000,z_margin_8000
+"ewoc2 (T3c choice: paper, prob_cheapest)",ewoc2v4,1,paper,prob_cheapest,0.76389,S6_2d,0.102,0.00677,0.10133,0.0039,0.1015,0.00338,8000,80261207,80267206,0,0,0.128,T10,0.00747,0.12837,T10,0.00374,0.13,TRUE,TRUE,0.4345
+"ewoc2 (T3c choice: paper, prob_cheapest)",ewoc2v4,1,paper,prob_cheapest,0.76389,T10,0.128,0.00747,0.1285,0.00432,0.12837,0.00374,8000,80261207,80267206,0,0,0.128,T10,0.00747,0.12837,T10,0.00374,0.13,TRUE,TRUE,0.4345
+"ewoc2 (T4 choice: n1_0.75, prob_cheapest)",ewoc2v4,5,n1_0.75,prob_cheapest,0.77139,S6_2d,0.1005,0.00672,0.09833,0.00384,0.09888,0.00334,8000,80261207,80267206,0,0,0.119,T10,0.00724,0.12025,T10,0.00364,0.13,TRUE,TRUE,2.68119
+"ewoc2 (T4 choice: n1_0.75, prob_cheapest)",ewoc2v4,5,n1_0.75,prob_cheapest,0.77139,T10,0.119,0.00724,0.12067,0.00421,0.12025,0.00364,8000,80261207,80267206,0,0,0.119,T10,0.00724,0.12025,T10,0.00364,0.13,TRUE,TRUE,2.68119
+factorial 5x5,factorial5,1,fixed,m0,0.63003,S6_2d,0.1405,0.00777,0.14033,0.00448,0.14038,0.00388,8000,80261207,80267206,0,0,0.1405,S6_2d,0.00777,0.149,T10,0.00398,0.13,FALSE,FALSE,-4.77244
+factorial 5x5,factorial5,1,fixed,m0,0.63003,T10,0.1375,0.0077,0.15283,0.00465,0.149,0.00398,8000,80261207,80267206,0,0,0.1405,S6_2d,0.00777,0.149,T10,0.00398,0.13,FALSE,FALSE,-4.77244

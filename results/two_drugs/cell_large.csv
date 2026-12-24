@@ -1,0 +1,2 @@
+cell_id,version,key,setting,variant,c,maxF_tuning,correct_TR,primary,primary_mcse,n_primary,low_goal,high_goal,none_goal,unsafe_pair_goal,false_S0,false_S6,false_T10,max_false_held,max_false_mcse,unsafe_curves,unsafe_scen_max,eligible,errors,net_fired
+T100_005,larger final computation,ewoc2v4,paper,prob_cheapest,0.878800166848017,0.05,0.299,0.30791788856305,0.0102082104753003,2046,0.095307917888563,0.178396871945259,0.418377321603128,0.00977517106549365,0.009,0.053,0.0535,0.0535,0.00503304488062497,0.0382225,0.13825,TRUE,0,0

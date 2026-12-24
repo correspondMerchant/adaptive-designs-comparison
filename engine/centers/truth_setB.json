@@ -1,0 +1,59 @@
+{
+  "source": "LAGOtrials 1.2.0 BB_data; outcome pp3_oxytocin_mother; model logit p = b0 + b_c*coach3 + b_l*launch_duration + b_z*birth_volume_100 (+ site intercept)",
+  "n_rows": 6124,
+  "n_sites": 36,
+  "glm": {
+    "coef": {
+      "(Intercept)": -2.2998916697,
+      "coach3": 0.075410732669,
+      "launch_duration": 1.0244703012,
+      "birth_volume_100": 0.66451099719
+    },
+    "OR": {
+      "(Intercept)": 0.10026970538,
+      "coach3": 1.0783269641,
+      "launch_duration": 2.7856195305,
+      "birth_volume_100": 1.9435398925
+    },
+    "OR_lo": {
+      "(Intercept)": 0.087694448621,
+      "coach3": 1.0402623513,
+      "launch_duration": 2.4088962647,
+      "birth_volume_100": 1.8338953157
+    },
+    "OR_hi": {
+      "(Intercept)": 0.11464823573,
+      "coach3": 1.1177844127,
+      "launch_duration": 3.2212579188,
+      "birth_volume_100": 2.0597398778
+    }
+  },
+  "glmm": {
+    "coef": {
+      "(Intercept)": -2.9872910694,
+      "coach3": 0.059630484966,
+      "launch_duration": 1.3382544383,
+      "birth_volume_100": 0.75749577932
+    },
+    "site_sd": 1.366162271,
+    "icc": 0.36196713152,
+    "lme4_coef": {
+      "(Intercept)": -2.987307264,
+      "coach3": 0.059630774301,
+      "launch_duration": 1.3382524193,
+      "birth_volume_100": 0.75749861689
+    },
+    "lme4_icc": 0.36195929423
+  },
+  "z_mean": 1.7535185185,
+  "z_sd": 1.1460249816,
+  "per_visit_logOR_glm": 0.02513691089,
+  "per_visit_logOR_glmm": 0.019876828322,
+  "paper_check": {
+    "OR_coach3": 1.08,
+    "OR_launch": 2.79,
+    "intercept": 0.1,
+    "source": "[B:99-102]"
+  },
+  "icc_check_values": [0.02, 0.1]
+}
