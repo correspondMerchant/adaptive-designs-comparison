@@ -23,12 +23,15 @@ FILES = {
                                 "tuning_centers_v6.csv", "reps_centers_v6.csv", "scenario5_centers_v6.csv", "shares_centers_v6.csv", "c1_paired_v6.csv",
                                 "c1_categories_v6.csv", "c1_test_BS0_v6.csv", "c1_mcse_max_v6.csv", "c1_rec_v6.csv")]}
 DROP = {"better_than_fixed"}
+SORTED = {"chosen_v6.csv"}            # its row order depends on the order in which the designs were tuned
 n = 0
 for d, fs in FILES.items():
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
     for f in fs:
         with open(os.path.join(RUN, f), encoding="utf-8", newline="") as h:
             q = list(csv.reader(h))
+        if os.path.basename(f) in SORTED:
+            q[1:] = sorted(q[1:])
         keep = [i for i, k in enumerate(q[0]) if k not in DROP]
         with open(os.path.join(OUT, d, os.path.basename(f)), "w", encoding="utf-8", newline="") as h:
             csv.writer(h, lineterminator="\n").writerows([[r[i] for i in keep] for r in q]); n += 1

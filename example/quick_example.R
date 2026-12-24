@@ -12,10 +12,11 @@ if (!file.exists("build.sh")) stop("Run this script from the repository root.")
 EXP <- "example/expected.csv"
 if (type == "") {                                 # the three parts use separate R sessions, because their libraries share function names
   if (mode == "expected") unlink(EXP)
-  bad <- 0
-  for (t in TYPES) bad <- bad + (system2(file.path(R.home("bin"), "Rscript"), c("--no-init-file", "example/quick_example.R", paste0("type=", t), paste0("mode=", mode))) != 0)
-  if (mode == "run") cat(if (bad) "\nQUICK EXAMPLE: at least one trial differs from the full simulation.\n" else "\nQUICK EXAMPLE: all trials are the same as in the full simulation.\n")
-  quit(status = min(bad, 1))
+  status <- vapply(TYPES, function(t) system2(file.path(R.home("bin"), "Rscript"), c("--no-init-file", "example/quick_example.R", paste0("type=", t), paste0("mode=", mode))), 1L)
+  if (mode == "run") cat("\nQUICK EXAMPLE: ", if (all(status == 0)) "all trials are the same as in the full simulation." else if (all(status %in% c(0, 2)))
+    "passed, but some trials differ from the full simulation (at most 1 in 20 of a design). See 'Random numbers and exact reproduction' in README.md." else
+    "FAILED, more trials differ from the full simulation than rounding explains.", "\n", sep = "")
+  quit(status = if (all(status %in% c(0, 2))) 0 else 1)
 }
 SAVED <- mode == "expected"; t0 <- Sys.time()
 finger <- function(x) { x <- as.numeric(unlist(x)); sum(x[is.finite(x)]) }          # one number for all statistics of a trial
@@ -72,4 +73,7 @@ title <- c(one_drug = "One drug: 100 patients, delay of a quarter of the enrollm
            centers = "Center trials: 24 + 8 centers, intracluster correlation 0.10, Scenario 1")[[type]]
 cat("\n", title, "\n", sep = ""); options(width = 200); print(tab, row.names = FALSE, right = FALSE)
 cat(sprintf("Largest relative difference of the statistics %.1e, %.0f seconds\n", max(rel, na.rm = TRUE), as.numeric(difftime(Sys.time(), t0, units = "secs"))))
-quit(status = if (all(same_sel & same_stat)) 0 else 1)
+## status 0: all trials the same. 2: at most 1 trial in 20 of each design differs, which rounding in another linear algebra library can cause.
+## 1: more trials differ, so something is wrong.
+differ <- tapply(!(same_sel & same_stat), g, mean)
+quit(status = if (all(differ == 0)) 0 else if (all(differ <= 0.05)) 2 else 1)
