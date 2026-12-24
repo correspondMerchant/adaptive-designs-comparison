@@ -60,7 +60,8 @@ if (SAVED) { out$statistics <- sprintf("%.17g", out$statistics)
   cat(type, nrow(out), "trials written\n"); quit(status = 0) }
 e <- read.csv(EXP, stringsAsFactors = FALSE); e <- e[e$type == type, ]; i <- match(paste(out$design, out$seed), paste(e$design, e$seed)); e <- e[i, ]
 same_sel <- !is.na(i) & out$selected == e$selected
-same_stat <- !is.na(i) & abs(out$statistics - e$statistics) <= 1e-8 * pmax(1, abs(e$statistics))
+rel <- abs(out$statistics - e$statistics) / pmax(1, abs(e$statistics))   # another linear algebra library changes the last digits (up to 3e-8 seen)
+same_stat <- !is.na(i) & rel <= 1e-6
 name <- c(F1 = "fixed design", F1L = "fixed design, LAGO final rule", stagewise = "LAGO design on stages", bqd = "quasi-likelihood design", continual = "continual design",
           factorial = "fixed 3 by 3 factorial", factorial5 = "fixed 5 by 5 factorial", ewoc2 = "Jimenez and Tighiouart", cei = "Willard et al.",
           B2 = "fixed factorial", B2L = "fixed factorial, LAGO final rule", B2m = "factorial screening, then roll-out", B3 = "LAGO design, three stages", `B3-2` = "LAGO design, two stages")
@@ -70,5 +71,5 @@ tab <- data.frame(design = name[levels(g)], trials = f(rep(1, nrow(out))), "with
 title <- c(one_drug = "One drug: 100 patients, delay of a quarter of the enrollment period", two_drugs = "Two drugs: 100 patients, limit on false selection 0.05",
            centers = "Center trials: 24 + 8 centers, intracluster correlation 0.10, Scenario 1")[[type]]
 cat("\n", title, "\n", sep = ""); options(width = 200); print(tab, row.names = FALSE, right = FALSE)
-cat(sprintf("%.0f seconds\n", as.numeric(difftime(Sys.time(), t0, units = "secs"))))
+cat(sprintf("Largest relative difference of the statistics %.1e, %.0f seconds\n", max(rel, na.rm = TRUE), as.numeric(difftime(Sys.time(), t0, units = "secs"))))
 quit(status = if (all(same_sel & same_stat)) 0 else 1)

@@ -174,7 +174,7 @@ The code of this repository was compared with the saved trials of the study by r
 
 These scripts need the saved trials of a full run. For two drugs, the statistics, the doses and the seeds of each trial are compared. The stored label of the goal pair differs from that of the earlier trials in some scenarios, because the order of pairs with equal total dose was changed before the final runs.
 
-Selections and statistics can be expected to agree on other computers, but the last digits may differ with another compiler or linear algebra library. The quick example therefore compares statistics with a relative tolerance of 1e-8. Running times are never reproducible.
+On another computer the last digits can differ, because the linear algebra library that R uses rounds differently. For the design of Jimenez and Tighiouart, 20 trials were run with two such libraries (OpenBLAS and the reference BLAS). The sums of the statistics differed by at most 3e-8 in relative terms, and the doses and selections were the same in all 20 trials. The quick example therefore requires identical selections and compares statistics with a relative tolerance of 1e-6. In a full run on another computer, a rare trial may still select differently when a statistic lies almost exactly at a cutoff.
 
 ## Checks
 
